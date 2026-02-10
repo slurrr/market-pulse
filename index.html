@@ -105,11 +105,60 @@
         /* GRID */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            /* 4 Columns */
-            grid-template-rows: 1fr 1fr 0.8fr;
-            gap: 4px;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            /* Context | Engine | Field */
+            grid-template-rows: 1fr 80px;
+            /* Main | Footer */
+            gap: 10px;
             height: 100%;
+        }
+
+        /* ALTCOIN PANEL SPECIFIC */
+        .alt-row {
+            display: grid;
+            grid-template-columns: 40px 45px 1fr;
+            font-size: 0.7rem;
+            padding: 2px 0;
+            border-bottom: 1px solid #111;
+            align-items: center;
+        }
+
+        .reason-momentum {
+            background: #1a3d1a;
+            color: var(--accent-green);
+        }
+
+        .reason-volume {
+            background: #3d1a3d;
+            color: var(--accent-purple);
+        }
+
+        .reason-diverging {
+            background: #3d3d1a;
+            color: var(--accent-yellow);
+        }
+
+        .reason-breakout {
+            background: #1a1a3d;
+            color: var(--accent-blue);
+        }
+
+        .reason-leader {
+            background: #1a3d3d;
+            color: var(--accent-green);
+        }
+
+        .reason-laggard {
+            background: #3d1a1a;
+            color: var(--accent-red);
+        }
+
+        .alt-footer {
+            font-size: 0.55rem;
+            color: #444;
+            margin-top: auto;
+            padding-top: 5px;
+            border-top: 1px dashed #222;
         }
 
         /* PANELS */
@@ -291,37 +340,31 @@
 
     <div class="dashboard-grid">
 
-        <div class="panel" style="grid-column: 1; grid-row: 1 / 3;">
-            <div class="panel-header">CORE REALITY</div>
+        <!-- COLUMN 1: CONTEXT (The Setup) -->
+        <div class="column">
 
-            <div style="margin-bottom: 10px;">
-                <div class="lbl">BTC PRICE</div>
-                <div id="btc-price" class="val-giant">--,--</div>
-                <div class="kv-row" style="margin-top: 5px;">
-                    <span class="lbl">VELOCITY (10s)</span>
-                    <span id="vel-val" class="val-norm">0.00</span>
+            <!-- 1. SESSION CONTEXT -->
+            <div class="panel">
+                <div class="panel-header">SESSION CONTEXT</div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <div><span class="lbl">AGE</span> <span id="session-age" class="val-norm">0m</span></div>
+                    <div><span class="lbl">TRADES</span> <span id="trades-seen" class="val-norm">0</span></div>
                 </div>
-                <div class="bar-container">
-                    <div id="vel-bar" class="bar-fill" style="width: 50%; background: #333;"></div>
+                <div class="lbl">CURRENT REGIME</div>
+                <div id="session-trend" class="val-big" style="color: var(--text-dim);">INITIALIZING</div>
+                <div class="lbl" style="margin-top:2px;">DURATION: <span id="regime-duration">0s</span></div>
+
+                <!-- TPO / ACCEPTANCE -->
+                <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
+                    <div class="lbl">PRICE ACCEPTANCE</div>
+                    <div id="acceptance-state" class="val-norm" style="color: #666;">--</div>
                 </div>
             </div>
 
-            <div style="margin-top: 5px; border-top: 1px dashed #222; padding-top: 5px; flex-shrink: 0;">
-                <div class="kv-row">
-                    <span class="lbl" style="color:#888">SESSION VWAP</span>
-                    <span id="vwap-val" class="val-norm" style="color: var(--text-main)">WAIT...</span>
-                </div>
-                <div class="kv-row">
-                    <span class="lbl" style="color:#888">VWAP DELTA</span>
-                    <span id="vwap-delta" class="val-norm">--</span>
-                </div>
-                <div id="trend-regime" class="lbl" style="text-align:center; color: #555; margin-top:2px;">
-                    initializing</div>
-            </div>
-
-            <div style="margin-top: 15px;">
-                <div class="panel-header">VOLATILITY STATE</div>
-                <div class="kv-row"><span class="lbl">10m Range</span> <span id="vol-range" class="val-norm">--</span>
+            <!-- 2. VOLATILITY STATE -->
+            <div class="panel">
+                <div class="panel-header">VOLATILITY & RANGE</div>
+                <div class="kv-row"><span class="lbl">10m RANGE</span> <span id="vol-range" class="val-norm">--</span>
                 </div>
                 <div class="lbl" style="margin-top: 5px;">COMPRESSION</div>
                 <div class="bar-container" style="height: 6px;">
@@ -329,209 +372,233 @@
                 </div>
             </div>
 
-            <div style="margin-top: 20px; border-top: 1px dashed #222; padding-top: 10px;">
-                <div class="panel-header">STRUCTURAL ACCEPTANCE</div>
-                <div class="lbl">TIME AT PRICE (Session)</div>
-                <div id="acceptance-state" class="val-big" style="color: var(--accent-yellow);">EXPLORATION</div>
-                <div class="lbl" style="margin-top: 2px;">Market is searching...</div>
+            <!-- 2b. EVENT STREAM (Anomalies) -->
+            <div class="panel" style="flex-grow: 1; min-height: 100px;">
+                <div class="panel-header">MARKET EVENTS</div>
+                <div id="event-log" class="event-log">
+                    <!-- JS will populate -->
+                    <div style="text-align:center; padding:10px; color:#444;">No events detected</div>
+                </div>
             </div>
 
-            <div style="margin-top: auto;">
-                <div class="lbl">LAST 15m CHANGE</div>
-                <div id="chg-15m" class="val-norm">--</div>
+            <!-- 3. MACRO STRUCTURE (Moved from Footer) -->
+            <div class="panel">
+                <div class="panel-header">MACRO STRUCTURE</div>
+
+                <div style="display: flex; justify-content: space-around; margin: 10px 0;">
+                    <div style="text-align: center;">
+                        <div class="lbl">1H</div>
+                        <div id="htf-1h" class="val-norm">--</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="lbl">4H</div>
+                        <div id="htf-4h" class="val-norm">--</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="lbl">1D</div>
+                        <div id="htf-1d" class="val-norm">--</div>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px dashed #222; padding-top: 10px; margin-top: 5px;">
+                    <div class="lbl">CONFLUENCE STATE</div>
+                    <div id="confluence-state" class="val-big" style="color: #555;">ANALYZING</div>
+                    <div id="htf-summary" class="lbl" style="color: #666; margin-top:2px;">Waiting...</div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <div class="lbl">DAILY RANGE POSITION</div>
+                    <div class="bar-container" style="height: 6px; margin-top: 5px;">
+                        <div id="day-pos-bar" class="bar-fill" style="width: 0%; background: var(--accent-blue);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #444;">
+                        <span>L</span>
+                        <span><span id="day-chg">--</span></span>
+                        <span>H</span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- COL 2: INVENTORY & IMBALANCE -->
-        <div class="panel">
-            <div class="panel-header">INVENTORY IMBALANCE</div>
+        <!-- COLUMN 2: ENGINE (The Pulse) -->
+        <div class="column">
 
-            <div class="lbl">EFFORT (CVD) vs RESULT (PRICE)</div>
-            <div style="display:flex; justify-content: space-between; margin-top: 5px;">
-                <div style="font-size:0.7rem;">CVD: <span id="cvd-val">0</span></div>
-                <div style="font-size:0.7rem;">ΔP: <span id="dp-val">0</span></div>
-            </div>
+            <!-- 1. PRICE & VELOCITY (The Heart) -->
+            <div class="panel">
+                <div class="panel-header">CORE REALITY</div>
+                <div class="lbl">BTC PRICE</div>
+                <div id="btc-price" class="val-giant" style="font-size: 3.5rem; line-height: 1;">--,--</div>
 
-            <div style="margin-top: 10px; text-align: center;">
-                <div id="imbalance-state" class="val-big" style="color: #555;">BALANCED</div>
-                <div class="lbl">STATE</div>
-            </div>
-
-            <div class="bar-container" style="margin-top:10px; height: 8px;">
-                <div id="imbalance-bar" class="bar-fill" style="width: 50%; background: #555;"></div>
-            </div>
-
-            <!-- BASIS METRIC -->
-            <div style="margin-top: 15px; border-top: 1px dashed #222; padding-top: 5px;">
-                <div class="kv-row">
-                    <span class="lbl">BASIS (SPOT - PERP)</span>
-                    <span id="basis-val" class="val-norm">0.00</span>
+                <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <div class="lbl">VELOCITY (10s)</div>
+                        <div id="vel-val" class="val-big">0.00</div>
+                        <div class="bar-container">
+                            <div id="vel-bar" class="bar-fill" style="width: 50%; background: #333;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="lbl">MOMENTUM (ACCEL)</div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span id="mom-vel" class="val-norm">V:0</span>
+                            <span id="mom-acc" class="val-norm">A:0</span>
+                        </div>
+                        <div class="bar-container" style="margin-top: 5px;">
+                            <div id="mom-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                        </div>
+                        <div id="mom-state" class="lbl" style="text-align:center; margin-top:2px; font-size: 0.55rem;">
+                            --</div>
+                    </div>
                 </div>
-                <!-- Mini basis chart or bar could go here, for now just value -->
-            </div>
-
-            <div
-                style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #444; margin-bottom: 5px; margin-top: 5px;">
-                <span>ABSORPTION</span>
-                <span>SQUEEZE</span>
-            </div>
-
-            <!-- RESTORED: SPOT VS PERP -->
-            <div style="border-top: 1px dashed #222; padding-top: 10px;">
-                <div class="lbl">SPOT VS PERP DELTA</div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-                    <div id="spot-cvd-val" class="val-norm">S: 0</div>
-                    <div id="perp-cvd-val" class="val-norm">P: 0</div>
+                <!-- VWAP -->
+                <div
+                    style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px; display: flex; justify-content: space-between;">
+                    <span class="lbl">VWAP: <span id="vwap-val" style="color: var(--text-main)">--</span></span>
+                    <span class="lbl">DELTA: <span id="vwap-delta">--</span></span>
                 </div>
+            </div>
+
+            <!-- 2. FLOW QUALITY -->
+            <div class="panel">
+                <div class="panel-header">FLOW QUALITY</div>
+                <div style="display:flex; justify-content: space-between; align-items: baseline;">
+                    <div class="lbl">EFFICIENCY (PRICE/Δ)</div>
+                    <div id="eff-ratio" class="val-norm">--</div>
+                </div>
+                <div id="eff-state" class="val-big" style="color: var(--text-dim); margin-bottom: 5px;">WAITING</div>
+
+                <!-- IMBALANCE -->
+                <div style="border-top: 1px dashed #222; padding-top: 5px; margin-top: 5px;">
+                    <div class="kv-row">
+                        <span class="lbl">CVD IMBALANCE</span>
+                        <span id="imbalance-state" class="val-norm" style="font-size: 0.8rem">--</span>
+                    </div>
+                    <div class="bar-container" style="height: 6px;">
+                        <div id="imbalance-bar" class="bar-fill" style="width: 50%; background: #555;"></div>
+                    </div>
+                </div>
+
+                <!-- SPOT VS PERP -->
+                <div style="margin-top: 5px; border-top: 1px dashed #222; padding-top: 5px;">
+                    <div class="kv-row" style="justify-content: space-between;">
+                        <span class="lbl">SPOT VS PERP DELTA</span>
+                        <div style="font-size: 0.65rem;">
+                            <span id="spot-cvd-val" style="color: var(--accent-green); margin-right: 5px;">S: --</span>
+                            <span id="perp-cvd-val" style="color: var(--accent-red);">P: --</span>
+                        </div>
+                    </div>
+                    <div class="bar-container" style="height: 6px;">
+                        <div id="cvd-diff-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.55rem; color: #444;">
+                        <span>PERP LED</span>
+                        <span>SPOT LED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2b. SMART TAPE (Significant Trades) -->
+            <div class="panel" style="flex-grow: 1; min-height: 150px; display:flex; flex-direction:column;">
+                <div class="panel-header">SMART TAPE (>50k)</div>
+                <div id="tape-list" class="tape-container" style="flex-grow:1;">
+                    <!-- JS Populates -->
+                </div>
+            </div>
+
+            <!-- 3. MARKET TENSION -->
+            <div class="panel">
+                <div class="panel-header">MARKET TENSION</div>
+                <div class="lbl">SIGNAL AGREEMENT</div>
+                <div class="bar-container" style="height: 8px; margin-top: 6px;">
+                    <div id="tension-bar" class="bar-fill" style="width: 50%; background: var(--accent-yellow);"></div>
+                </div>
+                <div style="margin-top: 5px; display: flex; justify-content: space-between; align-items: center;">
+                    <div id="tension-state" class="val-big" style="color: var(--accent-yellow); font-size: 1.2rem;">
+                        UNCLEAR
+                    </div>
+                    <div id="tension-detail" class="lbl" style="color: #555;">analyzing...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMN 3: FIELD (The Environment) -->
+        <div class="column">
+
+            <!-- 1. RELATIVE STRENGTH -->
+            <div class="panel">
+                <div class="panel-header">RELATIVE STRENGTH</div>
+                <div class="kv-row"><span class="lbl">ETH / BTC</span> <span id="eth-str" class="val-norm">--</span>
+                </div>
+                <div class="kv-row"><span class="lbl">SOL / BTC</span> <span id="sol-str" class="val-norm">--</span>
+                </div>
+                <div class="kv-row"><span class="lbl">BNB / BTC</span> <span id="bnb-str" class="val-norm">--</span>
+                </div>
+
+                <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
+                    <div class="kv-row"><span class="lbl">BTC-ETH COUPLING</span> <span id="cor-val"
+                            class="val-norm">--</span></div>
+                </div>
+
+                <div class="bar-container" style="margin-top: 10px;">
+                    <div id="rotation-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                </div>
+                <div class="lbl" style="text-align: center;">ALTS <-> BTC</div>
+            </div>
+
+            <!-- 2. ALTCOIN ATTENTION -->
+            <div class="panel" style="flex-grow: 1; display: flex; flex-direction: column;">
+                <div class="panel-header" style="display:flex; justify-content:space-between;">
+                    ALTCOIN ATTENTION
+                    <span id="alt-status" style="color: var(--accent-yellow);">INIT...</span>
+                </div>
+                <div id="alt-list" style="overflow-y: hidden; flex-grow: 1;">
+                    <div class="lbl" style="text-align: center; padding: 20px; color: #444;">Scanning...</div>
+                </div>
+                <div class="alt-footer">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>TRACKING: <span id="alt-tracking-count">0</span></span>
+                        <span id="alt-last-promo" style="color: var(--accent-purple);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. BREADTH & LIQUIDITY -->
+            <div class="panel">
+                <div class="panel-header">BREADTH & LIQ</div>
+
+                <div class="lbl">OFFSET (WHALE DOM)</div>
                 <div class="bar-container" style="height: 6px;">
-                    <div id="cvd-diff-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                    <div id="whale-bar" class="bar-fill" style="width: 0%; background: var(--accent-purple);"></div>
                 </div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #444;">
-                    <span>PERP LED</span>
-                    <span>SPOT LED</span>
+                <div id="whale-dom-val" class="val-norm" style="text-align: right; font-size: 0.8rem;">0%</div>
+                <div id="liq-quality" class="lbl" style="text-align: right; margin-top: 2px;">--</div>
+
+                <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
+                    <div class="panel-header">LIQUIDATIONS (SESSION)</div>
+                    <div class="bar-container" style="height: 10px; margin-bottom: 5px;">
+                        <div id="liq-bar" class="bar-fill" style="width: 50%; background: var(--accent-green);"></div>
+                    </div>
+                    <div style="display:flex; justify-content: space-between; font-size: 0.6rem;">
+                        <span id="liq-long-val" style="color:var(--accent-green)">L: 0</span>
+                        <span id="liq-total" style="color:var(--text-main)">Total: 0k</span>
+                        <span id="liq-short-val" style="color:var(--accent-red)">S: 0</span>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="panel">
-            <div class="panel-header" style="display:flex; justify-content:space-between;">
-                ANOMALIES & STRUCTURE
-                <span id="liq-total" style="color:var(--accent-red)">0k</span>
-            </div>
-
-            <!-- LIQUIDATION BAR -->
-            <div class="lbl" style="margin-top:5px;">REKT: LONG vs SHORT (Session)</div>
-            <div class="bar-container" style="height: 10px; margin-bottom: 5px;">
-                <div id="liq-bar" class="bar-fill" style="width: 50%; background: var(--accent-green);"></div>
-            </div>
-            <div style="display:flex; justify-content: space-between; font-size: 0.6rem; margin-bottom: 15px;">
-                <span id="liq-long-val" style="color:var(--accent-green)">L: 0</span>
-                <span id="liq-short-val" style="color:var(--accent-red)">S: 0</span>
-            </div>
-
-            <div class="lbl">EXPECTATION BREACHES</div>
-            <div id="failure-log" class="event-log">
-                <!-- Log items -->
-                <div class="event-row">Listening for anomalies...</div>
-            </div>
-        </div>
-
-
-        <!-- COL 3: BREADTH & PARTICIPATION -->
-        <div class="panel">
-            <div class="panel-header">PARTICIPATION BREADTH</div>
-
-            <div class="lbl">WHALE DOMINANCE (>50k Vol)</div>
-            <div id="whale-dom-val" class="val-big">0%</div>
-            <div class="bar-container" style="height: 6px;">
-                <div id="whale-bar" class="bar-fill" style="width: 0%; background: var(--accent-purple);"></div>
-            </div>
-
-            <div style="margin-top: 15px;">
-                <div class="lbl">LIQUIDITY QUALITY</div>
-                <div id="liq-quality" class="val-norm" style="color: #666;">UNKNOWN</div>
-            </div>
-        </div>
-
-        <div class="panel">
-            <div class="panel-header">RELATIVE STRENGTH</div>
-            <div class="kv-row"><span class="lbl">ETH / BTC</span> <span id="eth-str" class="val-norm">--</span>
-            </div>
-            <div class="kv-row"><span class="lbl">SOL / BTC</span> <span id="sol-str" class="val-norm">--</span>
-            </div>
-            <div class="kv-row"><span class="lbl">BNB / BTC</span> <span id="bnb-str" class="val-norm">--</span>
-            </div>
-
-            <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
-                <div class="kv-row"><span class="lbl">BTC-ETH COUPLING</span> <span id="cor-val"
-                        class="val-norm">--</span></div>
-            </div>
-
-            <div class="bar-container" style="margin-top: 10px;">
-                <div id="rotation-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
-            </div>
-            <div class="lbl" style="text-align: center;">ALTS <-> BTC</div>
-        </div>
-
-        <!-- COL 4: RAW TAPE -->
-        <div class="panel" style="grid-column: 4; grid-row: 1 / 3;">
-            <div class="panel-header">SIGNIFICANT TRADES (>50k)</div>
-            <div id="tape-list" class="tape-container" style="flex-grow: 1;">
-                <!-- JS -->
-            </div>
-        </div>
-
-        <!-- ROW 3: NEW ORTHOGONAL DIMENSIONS -->
-
-        <!-- SESSION CONTEXT: Time awareness -->
-        <div class="panel">
-            <div class="panel-header">SESSION CONTEXT</div>
-            <div class="kv-row"><span class="lbl">SESSION AGE</span> <span id="session-age" class="val-norm">0m</span>
-            </div>
-            <div class="kv-row"><span class="lbl">TRADES SEEN</span> <span id="trades-seen" class="val-norm">0</span>
-            </div>
-            <div class="kv-row"><span class="lbl">REGIME DURATION</span> <span id="regime-duration"
-                    class="val-norm">0s</span></div>
-            <div style="margin-top: 8px;">
-                <div class="lbl">SESSION TREND</div>
-                <div id="session-trend" class="val-norm" style="color: var(--text-dim);">INITIALIZING</div>
-            </div>
-        </div>
-
-        <!-- MOMENTUM HEALTH: Exhaustion detection -->
-        <div class="panel">
-            <div class="panel-header">MOMENTUM HEALTH</div>
-            <div class="lbl">ACCEL vs VELOCITY</div>
-            <div style="display: flex; justify-content: space-between; margin-top: 4px;">
-                <div><span class="lbl">VEL</span> <span id="mom-vel" class="val-norm">0</span></div>
-                <div><span class="lbl">ACC</span> <span id="mom-acc" class="val-norm">0</span></div>
-            </div>
-            <div class="bar-container" style="height: 6px; margin-top: 6px;">
-                <div id="mom-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
-            </div>
-            <div style="margin-top: 10px;">
-                <div id="mom-state" class="val-big" style="color: var(--text-dim);">STEADY</div>
-                <div class="lbl">MOMENTUM STATE</div>
-            </div>
-        </div>
-
-        <!-- AGGRESSION EFFICIENCY: Delta → Price translation -->
-        <div class="panel">
-            <div class="panel-header">AGGRESSION EFFICIENCY</div>
-            <div class="lbl">EFFORT → RESULT RATIO</div>
-            <div style="display: flex; justify-content: space-between; margin-top: 4px;">
-                <div><span class="lbl">Δ</span> <span id="agg-delta" class="val-norm">0</span></div>
-                <div><span class="lbl">Δ$</span> <span id="agg-price" class="val-norm">0</span></div>
-            </div>
-            <div style="margin-top: 8px;">
-                <div id="eff-ratio" class="val-big" style="color: var(--text-dim);">--</div>
-                <div class="lbl">EFFICIENCY</div>
-            </div>
-            <div id="eff-state" class="lbl" style="margin-top: 4px; color: #555;">waiting...</div>
-        </div>
-
-        <!-- MARKET TENSION: Conflicting signals -->
-        <div class="panel">
-            <div class="panel-header">MARKET TENSION</div>
-            <div class="lbl">SIGNAL AGREEMENT</div>
-            <div class="bar-container" style="height: 8px; margin-top: 6px;">
-                <div id="tension-bar" class="bar-fill" style="width: 50%; background: var(--accent-yellow);"></div>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #444;">
-                <span>CONFLICT</span>
-                <span>ALIGNED</span>
-            </div>
-            <div style="margin-top: 8px;">
-                <div id="tension-state" class="val-big" style="color: var(--accent-yellow);">UNCLEAR</div>
-            </div>
-            <div id="tension-detail" class="lbl" style="color: #555; margin-top: 2px;">analyzing...</div>
         </div>
 
     </div>
 
+    <!-- FOOTER (Global Status) -->
+    <div
+        style="background: #111; border-top: 1px solid #222; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center;">
+        <div class="lbl">STATE: <span id="system-state">ONLINE</span></div>
+        <div class="lbl" style="color: #444;">ROUND 3: TRIPTYCH LAYOUT</div>
+    </div>
     <script>
         // CONFIG
-        const WS_SPOT = 'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/btcusdt@markPrice/ethusdt@trade/solusdt@trade/bnbusdt@trade';
+        // CONFIG
+        const WS_SPOT = 'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/btcusdt@markPrice/ethusdt@trade/solusdt@trade/bnbusdt@trade/btcusdt@kline_1h/btcusdt@kline_4h/btcusdt@kline_1d';
         const WS_FUT = 'wss://fstream.binance.com/ws/btcusdt@aggTrade';
         const WS_LIQ = 'wss://fstream.binance.com/ws/!forceOrder@arr';
 
@@ -559,71 +626,101 @@
             // NEW: Momentum tracking (velocity history)
             velHistory: [], // {t, v} array for acceleration calc
             // NEW: Aggression efficiency (rolling window)
-            effWindow: { delta: 0, priceChg: 0, startPrice: 0, startDelta: 0 }
+            effWindow: { delta: 0, priceChg: 0, startPrice: 0, startDelta: 0 },
+            // NEW: Altcoin Universe (Dynamic Discovery)
+            altUniverse: {
+                tracked: {}, // symbol -> { price, startPrice, history, vol, tps, lastTrade }
+                symbols: [], // Currently tracked symbols
+                lastPromotion: null, // { symbol, time }
+                wsConnection: null // Dynamic WebSocket
+            },
+            // NEW: HTF State
+            htf: {
+                '1h': { o: 0, h: 0, l: 0, c: 0, isGreen: false },
+                '4h': { o: 0, h: 0, l: 0, c: 0, isGreen: false },
+                '1d': { o: 0, h: 0, l: 0, c: 0, isGreen: false, chg: 0 }
+            }
         };
 
+        // UI CACHE
         const ui = {
-            header: document.getElementById('main-header'),
-            status: document.getElementById('ws-status'),
+            // CORE / HEADER
             clock: document.getElementById('clock'),
-            regime: document.getElementById('regime-banner'),
-            // Core
-            btcPrice: document.getElementById('btc-price'),
-            velVal: document.getElementById('vel-val'),
-            velBar: document.getElementById('vel-bar'),
-            volRange: document.getElementById('vol-range'),
-            volBar: document.getElementById('vol-bar'),
-            chg15m: document.getElementById('chg-15m'),
-            // Acceptance
+            status: document.getElementById('ws-status'), // Fixed: matches ui.status usage
+            header: document.getElementById('main-header'), // Fixed: matches ui.header usage
+            regimeBanner: document.getElementById('regime-banner'),
+
+            // MAPPED KEYS (Matching Logic Usage)
             acceptState: document.getElementById('acceptance-state'),
-            // Imbalance
-            cvdVal: document.getElementById('cvd-val'),
-            dpVal: document.getElementById('dp-val'),
             imbState: document.getElementById('imbalance-state'),
             imbBar: document.getElementById('imbalance-bar'),
             spotCvd: document.getElementById('spot-cvd-val'),
             perpCvd: document.getElementById('perp-cvd-val'),
-            cvdDiffBar: document.getElementById('cvd-diff-bar'),
-            basisVal: document.getElementById('basis-val'),
-            // Failure & Liq
-            failLog: document.getElementById('failure-log'),
-            liqTotal: document.getElementById('liq-total'),
-            liqBar: document.getElementById('liq-bar'),
-            liqLong: document.getElementById('liq-long-val'),
-            liqShort: document.getElementById('liq-short-val'),
-            // Breadth
-            whaleDom: document.getElementById('whale-dom-val'),
-            whaleBar: document.getElementById('whale-bar'),
-            liqQual: document.getElementById('liq-quality'),
-            // Rel Strength
-            ethStr: document.getElementById('eth-str'),
-            solStr: document.getElementById('sol-str'),
-            bnbStr: document.getElementById('bnb-str'),
-            corVal: document.getElementById('cor-val'),
-            // VWAP
-            vwapVal: document.getElementById('vwap-val'),
-            vwapDelta: document.getElementById('vwap-delta'),
-            trendRegime: document.getElementById('trend-regime'),
-            tape: document.getElementById('tape-list'),
-            // NEW: Session Context
+            regime: document.getElementById('session-trend'), // Map old regime logic to new element
+
+            // CONTEXT COL
             sessionAge: document.getElementById('session-age'),
             tradesSeen: document.getElementById('trades-seen'),
-            regimeDuration: document.getElementById('regime-duration'),
             sessionTrend: document.getElementById('session-trend'),
-            // NEW: Momentum Health
+            regimeDuration: document.getElementById('regime-duration'),
+            volRange: document.getElementById('vol-range'),
+            volBar: document.getElementById('vol-bar'),
+            htf1h: document.getElementById('htf-1h'),
+            htf4h: document.getElementById('htf-4h'),
+            htf1d: document.getElementById('htf-1d'),
+            htfSummary: document.getElementById('htf-summary'),
+            confluenceState: document.getElementById('confluence-state'),
+            dayPosBar: document.getElementById('day-pos-bar'),
+            dayChg: document.getElementById('day-chg'),
+
+            // ENGINE COL
+            btcPrice: document.getElementById('btc-price'),
+            velVal: document.getElementById('vel-val'),
+            velBar: document.getElementById('vel-bar'),
             momVel: document.getElementById('mom-vel'),
             momAcc: document.getElementById('mom-acc'),
             momBar: document.getElementById('mom-bar'),
             momState: document.getElementById('mom-state'),
-            // NEW: Aggression Efficiency
-            aggDelta: document.getElementById('agg-delta'),
-            aggPrice: document.getElementById('agg-price'),
+            vwapVal: document.getElementById('vwap-val'),
+            vwapDelta: document.getElementById('vwap-delta'),
             effRatio: document.getElementById('eff-ratio'),
             effState: document.getElementById('eff-state'),
-            // NEW: Market Tension
+            // New names for new logic
+            imbalanceState: document.getElementById('imbalance-state'),
+            imbalanceBar: document.getElementById('imbalance-bar'),
+            spotCvdVal: document.getElementById('spot-cvd-val'),
+            perpCvdVal: document.getElementById('perp-cvd-val'),
+
+            cvdDiffBar: document.getElementById('cvd-diff-bar'),
             tensionBar: document.getElementById('tension-bar'),
             tensionState: document.getElementById('tension-state'),
-            tensionDetail: document.getElementById('tension-detail')
+            tensionDetail: document.getElementById('tension-detail'),
+
+            // FIELD COL
+            ethStr: document.getElementById('eth-str'),
+            solStr: document.getElementById('sol-str'),
+            bnbStr: document.getElementById('bnb-str'),
+            corVal: document.getElementById('cor-val'),
+            rotationBar: document.getElementById('rotation-bar'),
+            altList: document.getElementById('alt-list'),
+            altStatus: document.getElementById('alt-status'),
+            altTrackingCount: document.getElementById('alt-tracking-count'),
+            altLastPromo: document.getElementById('alt-last-promo'),
+            whaleDom: document.getElementById('whale-dom-val'),
+            whaleBar: document.getElementById('whale-bar'),
+            liqQual: document.getElementById('liq-quality'),
+            liqBar: document.getElementById('liq-bar'),
+            liqLong: document.getElementById('liq-long-val'),
+            liqShort: document.getElementById('liq-short-val'),
+            liqTotal: document.getElementById('liq-total'),
+
+            // Shared / Legacy support
+            chg15m: document.getElementById('chg-15m'),
+            trendRegime: document.getElementById('trend-regime'),
+
+            // Round 4: Evidence Layer
+            tapeList: document.getElementById('tape-list'),
+            eventLog: document.getElementById('event-log'),
         };
 
         // CONNECT
@@ -635,6 +732,7 @@
         ws.onmessage = (e) => {
             const msg = JSON.parse(e.data);
             if (msg.stream.includes('btcusdt@trade')) handleBTC(msg.data);
+            else if (msg.stream.includes('kline')) handleKline(msg.data, msg.stream);
             else if (msg.stream.includes('trade')) handleAlt(msg.data, msg.stream.split('@')[0]);
         };
 
@@ -649,6 +747,10 @@
 
             if (isSell) state.perp.sell += val;
             else state.perp.buy += val;
+
+            if (val > 250000) { // Smart Tape Threshold for Perps
+                addTape(t, val, isSell, 'PERP');
+            }
         };
 
         wsLiq.onmessage = (e) => {
@@ -666,10 +768,9 @@
 
             if (val > 10000) {
                 const type = side === 'SELL' ? 'LONG LIQ' : 'SHORT LIQ';
-                const color = side === 'SELL' ? 'var(--accent-green)' : 'var(--accent-red)'; // Green for Long Liq (forced sell -> bullish absorption potential? NO. Forced sell is sell pressure. But traditionally Liqs = exhaustion)
-                // Actually, use standard: Long Liq = forced sell = Red pressure. Short Liq = forced buy = Green pressure.
-                // But for the visualizer, we want to know WHO got rekt. 
-                logEvent(type, `$${(val / 1000).toFixed(1)}k @ ${parseFloat(liq.p).toFixed(0)}`, 'var(--accent-orange)');
+                const color = side === 'SELL' ? 'var(--accent-red)' : 'var(--accent-green)';
+                // Logic: Long Liq = Forced Sell = Red Pressure. Short Liq = Forced Buy = Green Pressure.
+                logEvent(type, `$${(val / 1000).toFixed(1)}k @ ${parseFloat(liq.p).toFixed(0)}`, color);
             }
         };
 
@@ -692,9 +793,9 @@
             // Trade count for session context
             state.session.tradeCount++;
 
-            if (val > 50000) {
+            if (val > 50000) { // Smart Tape Threshold
                 state.vol.whale += val;
-                addTape(t, val, isSell);
+                addTape(t, val, isSell, 'SPOT');
             }
 
             // VWAP Accumulation
@@ -741,26 +842,70 @@
             if (state.alts.bnbStart === 0 && s.includes('bnb')) state.alts.bnbStart = p;
         }
 
-        function addTape(t, val, isSell) {
+        function handleKline(k, stream) {
+            const candle = k.k;
+            const tf = stream.split('_')[1]; // 1h, 4h, 1d
+
+            if (state.htf[tf]) {
+                state.htf[tf].o = parseFloat(candle.o);
+                state.htf[tf].h = parseFloat(candle.h);
+                state.htf[tf].l = parseFloat(candle.l);
+                state.htf[tf].c = parseFloat(candle.c);
+                state.htf[tf].isGreen = state.htf[tf].c >= state.htf[tf].o;
+
+                if (tf === '1d') {
+                    // Calc daily change here for accuracy
+                    const chg = ((state.htf['1d'].c - state.htf['1d'].o) / state.htf['1d'].o) * 100;
+                    state.htf['1d'].chg = chg;
+                }
+            }
+        }
+
+        function addTape(t, val, isSell, type) {
             const row = document.createElement('div');
             row.className = 'tape-row';
-            row.innerHTML = `
-                <span class="${isSell ? 'c-down' : 'c-up'}">${isSell ? 'SELL' : 'BUY'}</span>
-                <span>${parseFloat(t.p).toFixed(0)}</span>
-                <span>$${(val / 1000).toFixed(0)}k</span>
-            `;
-            ui.tape.prepend(row);
-            if (ui.tape.children.length > 30) ui.tape.lastElementChild.remove();
+            row.style.display = 'flex';
+            row.style.justifyContent = 'space-between';
+            row.style.fontSize = '0.7rem';
+            row.style.marginBottom = '2px';
+
+            const isSpot = type === 'SPOT';
+            const color = isSell ? 'var(--accent-red)' : 'var(--accent-green)';
+
+            row.style.color = color;
+            if (!isSpot) row.style.opacity = '0.7'; // Dim perps slightly
+
+            // Highlight Whales > 500k
+            if (val > 500000) {
+                row.style.background = isSell ? 'rgba(255, 59, 48, 0.2)' : 'rgba(52, 199, 89, 0.2)';
+                row.style.fontWeight = 'bold';
+                row.style.opacity = '1'; // Whales always bright
+            }
+
+            const time = new Date(t.T).toLocaleTimeString().split(' ')[0];
+            const price = parseFloat(t.p).toFixed(2);
+            const size = (val / 1000).toFixed(1) + 'k';
+            const typeTag = isSpot ? 'S' : 'P';
+
+            row.innerHTML = `<span style="width:30px; opacity:0.8">[${typeTag}]</span> <span>${price}</span> <span>${size}</span>`;
+
+            ui.tapeList.prepend(row);
+            if (ui.tapeList.children.length > 20) ui.tapeList.lastChild.remove();
         }
 
         function logEvent(type, desc, color) {
             const row = document.createElement('div');
             row.className = 'event-row';
-            row.style.borderLeftColor = color;
+            row.style.borderColor = color || '#888';
+
             const time = new Date().toLocaleTimeString().split(' ')[0];
-            row.innerHTML = `<span style="color:#aaa">[${time}]</span> <span style="color:${color}">${type}</span>: ${desc}`;
-            ui.failLog.prepend(row);
-            if (ui.failLog.children.length > 5) ui.failLog.lastElementChild.remove();
+            row.innerHTML = `<span style="color:${color || '#ccc'}; font-weight:bold;">${type}</span> <span style="color:#666;">${time}</span><br><span style="color:#aaa;">${desc}</span>`;
+
+            // Clear "No events" msg
+            if (ui.eventLog.innerText.includes('No events')) ui.eventLog.innerHTML = '';
+
+            ui.eventLog.prepend(row);
+            if (ui.eventLog.children.length > 10) ui.eventLog.lastChild.remove();
         }
 
         // ANALYSIS LOOP (1s)
@@ -832,21 +977,20 @@
             const conc = count / totalTicks;
 
             if (conc > 0.15) {
-                ui.acceptState.innerText = "ACCEPTED";
-                ui.acceptState.style.color = "var(--accent-green)";
+                // ui.acceptState.innerText = "ACCEPTED";
+                // ui.acceptState.style.color = "var(--accent-green)";
             } else if (conc > 0.05) {
-                ui.acceptState.innerText = "BUILDING";
-                ui.acceptState.style.color = "var(--text-main)";
+                // ui.acceptState.innerText = "BUILDING";
+                // ui.acceptState.style.color = "var(--text-main)";
             } else {
-                ui.acceptState.innerText = "EXPLORATION";
-                ui.acceptState.style.color = "var(--accent-yellow)";
+                // ui.acceptState.innerText = "EXPLORATION";
+                // ui.acceptState.style.color = "var(--accent-yellow)";
             }
 
             // 3. INVENTORY IMBALANCE (CVD vs PRICE)
             // Normalize CVD since start
             const priceChg = pNow - state.btc.startPrice;
-            ui.cvdVal.innerText = (state.cvd / 1000).toFixed(0) + 'k';
-            ui.dpVal.innerText = priceChg.toFixed(0);
+            // ui.cvdVal/dpVal removed
 
             // Heuristic: CVD and Price should move together.
             // If Price is UP but CVD is DOWN -> DIVERGENCE (Spot selling / perp aping?)
@@ -888,25 +1032,8 @@
             ui.cvdDiffBar.style.width = Math.max(0, Math.min(100, diffPct)) + '%';
             ui.cvdDiffBar.style.background = deltaDiff > 0 ? 'var(--accent-green)' : 'var(--accent-red)';
 
-            // BASIS
-            if (state.btc.current && state.perp.price) {
-                const basis = state.btc.current - state.perp.price;
-                ui.basisVal.innerText = basis.toFixed(2);
-                ui.basisVal.style.color = basis > 0 ? 'var(--accent-green)' : 'var(--accent-red)';
-                // Positive Basis = Spot > Perp (Contango/Bullish or Spot Premium)
-                // Negative Basis = Spot < Perp (Backwardation/Bearish or Perp Premium... ??? Wait)
-                // Spot > Perp is usually Bearish (Perp discount) or just normal funding? 
-                // Wait. Contango = Futures > Spot. 
-                // If Basis = Spot - Perp. 
-                // Basis < 0 means Perp > Spot (Contango). 
-                // Basis > 0 means Spot > Perp (Backwardation). 
-                // Usually Perp > Spot in bull market. So Basis should be negative? 
-                // Let's just stick to the value and user can interpret.
-
-                // Correction: Perp is typically slightly above spot in bull. 
-                // If Perp is WAY above spot (Deep Negative Basis in this calc), it's Euphoria.
-                // If Spot is WAY above Perp (Deep Positive Basis), it's Fear/Capitulation.
-            }
+            // BASIS (Removed UI)
+            // if (state.btc.current && state.perp.price) { ... }
 
             // LIQUIDATIONS
             // Decay liqs
@@ -945,8 +1072,8 @@
 
             // 5. REGIME & MISC
             const chg15 = ((pNow - (h.find(x => x.t >= now - 900000)?.p || pNow)) / pNow) * 100;
-            ui.chg15m.innerText = (chg15 > 0 ? "+" : "") + chg15.toFixed(2) + "%";
-            ui.chg15m.className = chg15 > 0 ? 'val-norm c-up' : 'val-norm c-down';
+            // ui.chg15m.innerText = (chg15 > 0 ? "+" : "") + chg15.toFixed(2) + "%";
+            // ui.chg15m.className = chg15 > 0 ? 'val-norm c-up' : 'val-norm c-down';
 
             // Vol Compression
             let comp = 0;
@@ -973,10 +1100,11 @@
                     ui.vwapDelta.innerText = diff.toFixed(2) + " (" + (diff > 0 ? "+" : "") + diffPct.toFixed(2) + "%)";
                     ui.vwapDelta.style.color = diff > 0 ? "var(--accent-green)" : "var(--accent-red)";
 
-                    if (diffPct > 0.5) { ui.trendRegime.innerText = "BULLISH EXTENSION"; ui.trendRegime.style.color = "var(--accent-green)"; }
-                    else if (diffPct < -0.5) { ui.trendRegime.innerText = "BEARISH EXTENSION"; ui.trendRegime.style.color = "var(--accent-red)"; }
-                    else if (diff > 0) { ui.trendRegime.innerText = "ABOVE VWAP"; ui.trendRegime.style.color = "var(--text-main)"; }
-                    else { ui.trendRegime.innerText = "BELOW VWAP"; ui.trendRegime.style.color = "var(--text-main)"; }
+                    if (diffPct > 0.5) { // ui.trendRegime.innerText = "BULLISH EXTENSION"; ui.trendRegime.style.color = "var(--accent-green)"; 
+                    } else if (diffPct < -0.5) { // ui.trendRegime.innerText = "BEARISH EXTENSION"; ui.trendRegime.style.color = "var(--accent-red)"; 
+                    } else if (diff > 0) { // ui.trendRegime.innerText = "ABOVE VWAP"; ui.trendRegime.style.color = "var(--text-main)"; 
+                    } else { // ui.trendRegime.innerText = "BELOW VWAP"; ui.trendRegime.style.color = "var(--text-main)"; 
+                    }
                 }
             } catch (e) { console.log(e); }
 
@@ -1173,8 +1301,7 @@
             const windowDelta = state.cvd - state.effWindow.startDelta;
             const windowPriceChg = pNow - state.effWindow.startPrice;
 
-            ui.aggDelta.innerText = (windowDelta / 1000).toFixed(0) + 'k';
-            ui.aggPrice.innerText = windowPriceChg.toFixed(0);
+            // ui.aggDelta/aggPrice removed
 
             // Efficiency = price movement per unit of CVD
             // If delta is pushing but price isn't moving = low efficiency (absorption)
@@ -1182,7 +1309,7 @@
             let effCol = 'var(--text-dim)';
             let effStateText = 'measuring...';
 
-            if (Math.abs(windowDelta) > 100000) { // Need minimum delta to measure
+            if (Math.abs(windowDelta) > 25000) { // Reduced threshold (approx 0.25 BTC)
                 const effRatio = Math.abs(windowPriceChg) / (Math.abs(windowDelta) / 1000000);
 
                 if (effRatio > 50) {
@@ -1201,6 +1328,12 @@
                     effLabel = 'ABSORBED';
                     effCol = 'var(--accent-red)';
                     effStateText = 'Hidden wall likely';
+                }
+            } else {
+                // Low volume handling
+                if (effWindowAge > 10000) {
+                    effLabel = 'LOW VOL';
+                    effStateText = 'Flow too weak to measure';
                 }
             }
 
@@ -1268,13 +1401,419 @@
             ui.tensionState.style.color = tensionCol;
             ui.tensionBar.style.background = tensionCol;
 
+            // Silence Mixed/Unclear states
+            if (tensionState === 'MIXED' || tensionState === 'UNCLEAR') {
+                ui.tensionState.style.opacity = '0.5';
+                ui.tensionBar.style.opacity = '0.3';
+            } else {
+                ui.tensionState.style.opacity = '1';
+                ui.tensionBar.style.opacity = '1';
+            }
+
             if (tensions.length > 0) {
                 ui.tensionDetail.innerText = tensions.join(' | ');
             } else {
                 ui.tensionDetail.innerText = agreementScore >= 2 ? 'Signals coherent' : 'No strong conflicts';
             }
 
+            // TPO Logic
+            const tpoCounts = Object.values(state.tpo);
+            if (tpoCounts.length > 0) {
+                const maxTpo = Math.max(...tpoCounts);
+                const currentBucket = Math.floor(state.btc.current / 25) * 25;
+                const currentCount = state.tpo[currentBucket] || 0;
+                const conc = currentCount / maxTpo;
+
+                // Helper to find acceptance
+                let status = "EXPLORING";
+                let col = "var(--text-dim)";
+
+                if (conc > 0.8) { status = "ACCEPTED"; col = "var(--accent-green)"; }
+                else if (conc < 0.2) { status = "REJECTED"; col = "var(--accent-red)"; }
+
+                if (ui.acceptState) {
+                    ui.acceptState.innerText = status;
+                    ui.acceptState.style.color = col;
+
+                }
+            }
+
+            // 12. HTF UI UPDATE (Row 4)
+            // Render HTF Trends
+            const t1h = state.htf['1h'];
+            const t4h = state.htf['4h'];
+            const t1d = state.htf['1d'];
+
+            if (t1h.c > 0) {
+                ui.htf1h.innerText = t1h.isGreen ? 'BULL' : 'BEAR';
+                ui.htf1h.style.color = t1h.isGreen ? 'var(--accent-green)' : 'var(--accent-red)';
+
+                ui.htf4h.innerText = t4h.isGreen ? 'BULL' : 'BEAR';
+                ui.htf4h.style.color = t4h.isGreen ? 'var(--accent-green)' : 'var(--accent-red)';
+
+                ui.htf1d.innerText = t1d.isGreen ? 'BULL' : 'BEAR';
+                ui.htf1d.style.color = t1d.isGreen ? 'var(--accent-green)' : 'var(--accent-red)';
+
+                // Summary Line
+                let htfScore = 0;
+                if (t1h.isGreen) htfScore++; else htfScore--;
+                if (t4h.isGreen) htfScore++; else htfScore--;
+                if (t1d.isGreen) htfScore++; else htfScore--;
+
+                if (htfScore === 3) ui.htfSummary.innerText = "FULL TIMEFRAME ALIGNMENT (UP)";
+                else if (htfScore === -3) ui.htfSummary.innerText = "FULL TIMEFRAME ALIGNMENT (DOWN)";
+                else ui.htfSummary.innerText = "MIXED STRUCTURE";
+            }
+
+            // Render Daily Range
+            if (t1d.c > 0) {
+                ui.dayChg.innerText = (t1d.chg > 0 ? "+" : "") + t1d.chg.toFixed(2) + "%";
+                ui.dayChg.className = t1d.chg > 0 ? "val-norm c-up" : "val-norm c-down";
+
+                // Position in range
+                const range = t1d.h - t1d.l;
+                if (range > 0) {
+                    const pos = t1d.c - t1d.l;
+                    const posPct = (pos / range) * 100;
+                    ui.dayPosBar.style.width = posPct + '%';
+
+                    // Color based on where we are
+                    if (posPct > 90) ui.dayPosBar.style.background = "var(--accent-green)"; // Breakout danger/opportunity
+                    else if (posPct < 10) ui.dayPosBar.style.background = "var(--accent-red)"; // Breakdown danger/opportunity
+                    else ui.dayPosBar.style.background = "var(--accent-blue)";
+                }
+            }
+
+            // Render Confluence (LTF vs HTF)
+            // LTF = Session Trend (sessionChgPct) + 15m Change
+            // HTF = 4H + 1D direction
+            if (t4h.c > 0 && Math.abs(state.btc.current) > 0) {
+                let confPoints = 0;
+                let confTotal = 0;
+
+                // HTF Bias
+                const htfBias = t4h.isGreen && t1d.isGreen ? 1 : ((!t4h.isGreen && !t1d.isGreen) ? -1 : 0);
+
+                // LTF Bias
+                const ltfBias = sessionChgPct > 0.1 ? 1 : (sessionChgPct < -0.1 ? -1 : 0);
+
+                let confState = "NEUTRAL";
+                let confCol = "#555";
+
+                if (htfBias === 1) {
+                    if (ltfBias === 1) { confState = "FULL BULL"; confCol = "var(--accent-green)"; confPoints = 10; }
+                    else if (ltfBias === -1) { confState = "BULL CORRECTION"; confCol = "var(--accent-yellow)"; confPoints = 5; }
+                    else { confState = "BULL DRIFT"; confCol = "var(--text-main)"; confPoints = 6; }
+                } else if (htfBias === -1) {
+                    if (ltfBias === -1) { confState = "FULL BEAR"; confCol = "var(--accent-red)"; confPoints = -10; }
+                    else if (ltfBias === 1) { confState = "BEAR RALLY"; confCol = "var(--accent-yellow)"; confPoints = -5; }
+                    else { confState = "BEAR DRIFT"; confCol = "var(--text-main)"; confPoints = -6; }
+                } else {
+                    // Mixed HTF
+                    if (lTotal > 0) { // If significant liquidations 
+                        confState = "CHOP / INDECISION";
+                        confCol = "var(--text-dim)";
+                    }
+                }
+
+                ui.confState.innerText = confState;
+                ui.confState.style.color = confCol;
+
+                // Bars logic removed for simplicity
+            }
+
         }, 1000);
+
+        // =============================================
+        // DYANMIC ALTCOIN DISCOVERY LOGIC
+        // =============================================
+
+        // 1. Startup Discovery
+        // 1. Startup Discovery via WebSocket (No CORS)
+        function initAltcoinDiscovery() {
+            ui.altStatus.innerText = "CONNECTING...";
+
+            // Use !ticker@arr for initial population
+            const wsTicker = new WebSocket('wss://stream.binance.com:9443/ws/!ticker@arr');
+
+            wsTicker.onopen = () => {
+                ui.altStatus.innerText = "SCANNING...";
+            };
+
+            wsTicker.onmessage = (e) => {
+                const data = JSON.parse(e.data);
+                if (!Array.isArray(data)) return;
+
+                // Filter universe: USDT pairs, reasonable volume
+                const universe = data.filter(t => {
+                    return t.s.endsWith('USDT') &&
+                        parseFloat(t.q) > 1000000 && // >$1M 24h vol
+                        !t.s.includes('UPUSDT') &&
+                        !t.s.includes('DOWNUSDT') &&
+                        !t.s.includes('TUSD') &&
+                        !t.s.includes('USDC') &&
+                        !t.s.includes('FDUSD');
+                });
+
+                // Score candidates
+                const candidates = universe.map(t => {
+                    const priceChg = Math.abs(parseFloat(t.P));
+                    const volObj = parseFloat(t.q);
+
+                    // Simple static score
+                    const score = (priceChg * 2) + (Math.log10(volObj) * 5);
+
+                    return {
+                        symbol: t.s,
+                        score,
+                        priceChg,
+                        lastPrice: parseFloat(t.c)
+                    };
+                });
+
+                // Sort and pick top 20
+                candidates.sort((a, b) => b.score - a.score);
+                const initialSet = candidates.slice(0, 20);
+
+                // Initialize state
+                state.altUniverse.symbols = initialSet.map(c => c.symbol);
+                initialSet.forEach(c => {
+                    state.altUniverse.tracked[c.symbol] = {
+                        price: c.lastPrice,
+                        startPrice: c.lastPrice,
+                        history: [],
+                        vol: 0,
+                        tps: 0,
+                        lastTrade: Date.now(),
+                        score: 0,
+                        staticScore: c.score,
+                        reason: 'INIT'
+                    };
+                });
+
+                ui.altStatus.innerText = "LIVE";
+                ui.altTrackingCount.innerText = state.altUniverse.symbols.length;
+
+                // Start tracking specific trades
+                updateAltcoinStream();
+
+                // Close ticker stream to save bandwidth (we switch to trade streams)
+                wsTicker.close();
+            };
+
+            wsTicker.onerror = (err) => {
+                console.error("Ticker WS Error", err);
+                ui.altStatus.innerText = "WS ERR";
+            };
+        }
+
+        // 2. Dynamic WebSocket
+        function updateAltcoinStream() {
+            if (state.altUniverse.wsConnection) {
+                state.altUniverse.wsConnection.close();
+            }
+
+            const streams = state.altUniverse.symbols.map(s => `${s.toLowerCase()}@trade`).join('/');
+            const socketUrl = `wss://stream.binance.com:9443/stream?streams=${streams}`;
+
+            const wsAlt = new WebSocket(socketUrl);
+            wsAlt.onmessage = (e) => {
+                const msg = JSON.parse(e.data);
+                if (msg.data) {
+                    handleDynamicAlt(msg.data, msg.data.s);
+                }
+            };
+            state.altUniverse.wsConnection = wsAlt;
+        }
+
+        function handleDynamicAlt(t, sym) {
+            const p = parseFloat(t.p);
+            const q = parseFloat(t.q);
+            const val = p * q;
+
+            const obj = state.altUniverse.tracked[sym];
+            if (!obj) return; // Should not happen
+
+            obj.price = p;
+            obj.vol += val; // Session vol
+            obj.tps++;
+            obj.lastTrade = Date.now();
+            obj.history.push({ t: Date.now(), p: p });
+
+            // Keep 5m history
+            if (obj.history.length > 300) obj.history.shift();
+        }
+
+        // 3. Continuous Re-ranking (5s loop)
+        setInterval(() => {
+            if (state.altUniverse.symbols.length === 0) return;
+
+            const now = Date.now();
+            const ranked = state.altUniverse.symbols.map(sym => {
+                const obj = state.altUniverse.tracked[sym];
+                if (!obj) return null;
+
+                // Calc Metrics
+                // 1. Momentum (5m velocity %)
+                const pNow = obj.price;
+                const fiveMinAgo = obj.history.find(x => now - x.t > 250000); // ~4-5m
+                const startP = fiveMinAgo ? fiveMinAgo.p : obj.startPrice;
+                const momPct = ((pNow - startP) / startP) * 100;
+
+                // 2. Divergence from BTC (Session)
+                // BTC session change
+                const btcStart = state.btc.startPrice;
+                const btcNow = state.btc.current;
+                const btcPct = btcStart ? ((btcNow - btcStart) / btcStart) * 100 : 0;
+                const divergence = momPct - btcPct;
+
+                // 3. Volume Impulse (TPS)
+                // Decay TPS every tick? No, just use current accumulation
+                // Let's degrade TPS count in the main object or just reset it here?
+                // Actually better to have rolling TPS.
+                // For now, use raw TPS as proxy for "Now Activity"
+                const activity = obj.tps;
+                obj.tps = 0; // Reset for next 5s window
+
+                // SCORING
+                let score = 0;
+                let reason = 'QUIET';
+                let reasonClass = '';
+
+                score += Math.abs(momPct) * 10; // 1% move = 10 pts
+                if (activity > 50) score += 20; // High activity bonus
+
+                // Reason Logic
+                if (Math.abs(momPct) > 1.5) {
+                    reason = 'MOMENTUM';
+                    reasonClass = 'reason-momentum';
+                } else if (activity > 100) {
+                    reason = 'VOLUME SPIKE';
+                    reasonClass = 'reason-volume';
+                } else if (Math.abs(divergence) > 2.0) {
+                    reason = 'DIVERGING';
+                    reasonClass = 'reason-diverging';
+                } else if (momPct > 0 && momPct > btcPct + 1) {
+                    reason = 'LEADER';
+                    reasonClass = 'reason-leader';
+                } else if (momPct < 0 && momPct < btcPct - 1) {
+                    reason = 'LAGGARD';
+                    reasonClass = 'reason-laggard';
+                }
+
+                // If currently breaking out (session high/low) - need to track session range
+                // Simplified for now.
+
+                return { sym, score, reason, reasonClass, momPct, btcPct };
+            }).filter(x => x);
+
+            // Sort by score
+            ranked.sort((a, b) => b.score - a.score);
+
+            // Render Top 10
+            const top5 = ranked.slice(0, 10); // Show Top 10
+
+            ui.altList.innerHTML = '';
+            top5.forEach(r => {
+                const el = document.createElement('div');
+                el.className = 'alt-row';
+
+                // Icon mapping
+                let icon = '';
+                if (r.reason === 'MOMENTUM') icon = '⚡';
+                else if (r.reason === 'VOLUME SPIKE') icon = '🌊';
+                else if (r.reason === 'DIVERGING') icon = '≠';
+                else if (r.reason === 'LEADER') icon = '👑';
+                else if (r.reason === 'LAGGARD') icon = '🐢';
+                else icon = '•';
+
+                el.innerHTML = `
+                    <div class="alt-sym" style="font-weight:700; color:#e0e0e0;">${r.sym.replace('USDT', '')}</div>
+                    <div class="${r.momPct > 0 ? 'c-up' : 'c-down'}">${(r.momPct > 0 ? '+' : '')}${r.momPct.toFixed(1)}%</div>
+                    <div style="text-align:right; font-size:0.8rem;" title="${r.reason}">${icon}</div>
+                `;
+                ui.altList.appendChild(el);
+            });
+
+        }, 5000);
+
+        // 4. Hot-Swap Promotion (60s loop)
+        // 4. Hot-Swap Promotion (60s loop) - WebSocket implementation
+        // Use a persistent ticker connection for background scanning
+        function initBackgroundScanner() {
+            const wsScan = new WebSocket('wss://stream.binance.com:9443/ws/!ticker@arr');
+
+            // Throttled processing to avoid CPU spike
+            let lastScan = 0;
+
+            wsScan.onmessage = (e) => {
+                const now = Date.now();
+                if (now - lastScan < 60000) return; // Only process every 60s
+                lastScan = now;
+
+                const data = JSON.parse(e.data);
+                if (!Array.isArray(data)) return;
+
+                // Look for big movers NOT in our list
+                // Filter: USDT, >5% change
+                const movers = data.filter(t =>
+                    t.s.endsWith('USDT') &&
+                    Math.abs(parseFloat(t.P)) > 5
+                );
+
+                let promoted = null;
+
+                for (const m of movers) {
+                    if (!state.altUniverse.symbols.includes(m.s)) {
+                        // Found a mover not being tracked!
+                        // Is it liquid?
+                        if (parseFloat(m.q) > 5000000) { // $5M min for promotion
+                            promoted = m;
+                            break; // Just one per cycle
+                        }
+                    }
+                }
+
+                if (promoted) {
+                    // Promotion Logic
+                    // Remove lowest scoring tracked alt
+                    const lowest = state.altUniverse.symbols[state.altUniverse.symbols.length - 1];
+
+                    // Replace
+                    const idx = state.altUniverse.symbols.indexOf(lowest);
+                    if (idx !== -1) {
+                        state.altUniverse.symbols[idx] = promoted.s;
+
+                        // Init state
+                        state.altUniverse.tracked[promoted.s] = {
+                            price: parseFloat(promoted.c),
+                            startPrice: parseFloat(promoted.c),
+                            history: [],
+                            vol: 0,
+                            tps: 0,
+                            lastTrade: Date.now(),
+                            score: 100, // Boost score to ensure visibility immediately
+                            reason: 'PROMOTED'
+                        };
+
+                        delete state.altUniverse.tracked[lowest];
+
+                        // Log
+                        state.altUniverse.lastPromotion = { symbol: promoted.s, time: Date.now() };
+                        ui.altLastPromo.innerText = `PROMO: ${promoted.s.replace('USDT', '')} (${new Date().toLocaleTimeString().split(' ')[0]})`;
+
+                        // Restart stream to include new symbol
+                        updateAltcoinStream();
+                    }
+                }
+            };
+        }
+
+        // Start background scanner
+        initBackgroundScanner();
+
+        // Start!
+        initAltcoinDiscovery();
 
     </script>
 </body>

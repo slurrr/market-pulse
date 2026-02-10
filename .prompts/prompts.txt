@@ -20,6 +20,9 @@ Where would a human still need to infer across multiple sources?
 
 What additional lens could increase situational awareness without demanding action?
 
+**Session Focus:** HTF
+We have lot's of good stuff for lower timeframes, but we are missing the bigger picture. Think of how to show confluence between HTF and LTF.
+
 Then:
 
 Add one or more new lenses, panels, or state indicators that move the dashboard closer to the vision.

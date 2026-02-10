@@ -1,0 +1,226 @@
+<div class="dashboard-grid">
+
+    <!-- COLUMN 1: CONTEXT (The Setup) -->
+    <div class="column">
+
+        <!-- 1. SESSION CONTEXT -->
+        <div class="panel">
+            <div class="panel-header">SESSION CONTEXT</div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                <div><span class="lbl">AGE</span> <span id="session-age" class="val-norm">0m</span></div>
+                <div><span class="lbl">TRADES</span> <span id="trades-seen" class="val-norm">0</span></div>
+            </div>
+            <div class="lbl">CURRENT REGIME</div>
+            <div id="session-trend" class="val-big" style="color: var(--text-dim);">INITIALIZING</div>
+            <div class="lbl" style="margin-top:2px;">DURATION: <span id="regime-duration">0s</span></div>
+        </div>
+
+        <!-- 2. VOLATILITY STATE -->
+        <div class="panel">
+            <div class="panel-header">VOLATILITY & RANGE</div>
+            <div class="kv-row"><span class="lbl">10m RANGE</span> <span id="vol-range" class="val-norm">--</span></div>
+            <div class="lbl" style="margin-top: 5px;">COMPRESSION</div>
+            <div class="bar-container" style="height: 6px;">
+                <div id="vol-bar" class="bar-fill" style="width: 0%; background: var(--accent-blue);"></div>
+            </div>
+        </div>
+
+        <!-- 3. MACRO STRUCTURE (Moved from Footer) -->
+        <div class="panel" style="flex-grow: 1;">
+            <div class="panel-header">MACRO STRUCTURE</div>
+
+            <div style="display: flex; justify-content: space-around; margin: 10px 0;">
+                <div style="text-align: center;">
+                    <div class="lbl">1H</div>
+                    <div id="htf-1h" class="val-norm">--</div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="lbl">4H</div>
+                    <div id="htf-4h" class="val-norm">--</div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="lbl">1D</div>
+                    <div id="htf-1d" class="val-norm">--</div>
+                </div>
+            </div>
+
+            <div style="border-top: 1px dashed #222; padding-top: 10px; margin-top: 5px;">
+                <div class="lbl">CONFLUENCE STATE</div>
+                <div id="confluence-state" class="val-big" style="color: #555;">ANALYZING</div>
+                <div id="htf-summary" class="lbl" style="color: #666; margin-top:2px;">Waiting...</div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <div class="lbl">DAILY RANGE POSITION</div>
+                <div class="bar-container" style="height: 6px; margin-top: 5px;">
+                    <div id="day-pos-bar" class="bar-fill" style="width: 0%; background: var(--accent-blue);"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: #444;">
+                    <span>L</span>
+                    <span><span id="day-chg">--</span></span>
+                    <span>H</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLUMN 2: ENGINE (The Pulse) -->
+    <div class="column">
+
+        <!-- 1. PRICE & VELOCITY (The Heart) -->
+        <div class="panel">
+            <div class="panel-header">CORE REALITY</div>
+            <div class="lbl">BTC PRICE</div>
+            <div id="btc-price" class="val-giant" style="font-size: 3.5rem; line-height: 1;">--,--</div>
+
+            <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <div class="lbl">VELOCITY (10s)</div>
+                    <div id="vel-val" class="val-big">0.00</div>
+                    <div class="bar-container">
+                        <div id="vel-bar" class="bar-fill" style="width: 50%; background: #333;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="lbl">MOMENTUM (ACCEL)</div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span id="mom-vel" class="val-norm">V:0</span>
+                        <span id="mom-acc" class="val-norm">A:0</span>
+                    </div>
+                    <div class="bar-container" style="margin-top: 5px;">
+                        <div id="mom-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- VWAP -->
+            <div
+                style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px; display: flex; justify-content: space-between;">
+                <span class="lbl">VWAP: <span id="vwap-val" style="color: var(--text-main)">--</span></span>
+                <span class="lbl">DELTA: <span id="vwap-delta">--</span></span>
+            </div>
+        </div>
+
+        <!-- 2. FLOW QUALITY -->
+        <div class="panel">
+            <div class="panel-header">FLOW QUALITY</div>
+            <div style="display:flex; justify-content: space-between; align-items: baseline;">
+                <div class="lbl">EFFICIENCY (PRICE/Δ)</div>
+                <div id="eff-ratio" class="val-norm">--</div>
+            </div>
+            <div id="eff-state" class="val-big" style="color: var(--text-dim); margin-bottom: 5px;">WAITING</div>
+
+            <!-- IMBALANCE -->
+            <div style="border-top: 1px dashed #222; padding-top: 5px; margin-top: 5px;">
+                <div class="kv-row">
+                    <span class="lbl">CVD IMBALANCE</span>
+                    <span id="imbalance-state" class="val-norm" style="font-size: 0.8rem">--</span>
+                </div>
+                <div class="bar-container" style="height: 6px;">
+                    <div id="imbalance-bar" class="bar-fill" style="width: 50%; background: #555;"></div>
+                </div>
+            </div>
+
+            <!-- SPOT VS PERP -->
+            <div style="margin-top: 5px; border-top: 1px dashed #222; padding-top: 5px;">
+                <div class="kv-row" style="justify-content: space-between;">
+                    <span class="lbl">SPOT VS PERP DELTA</span>
+                    <div style="font-size: 0.65rem;">
+                        <span id="spot-cvd-val" style="color: var(--accent-green); margin-right: 5px;">S: --</span>
+                        <span id="perp-cvd-val" style="color: var(--accent-red);">P: --</span>
+                    </div>
+                </div>
+                <div class="bar-container" style="height: 6px;">
+                    <div id="cvd-diff-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.55rem; color: #444;">
+                    <span>PERP LED</span>
+                    <span>SPOT LED</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MARKET TENSION -->
+        <div class="panel">
+            <div class="panel-header">MARKET TENSION</div>
+            <div class="lbl">SIGNAL AGREEMENT</div>
+            <div class="bar-container" style="height: 8px; margin-top: 6px;">
+                <div id="tension-bar" class="bar-fill" style="width: 50%; background: var(--accent-yellow);"></div>
+            </div>
+            <div style="margin-top: 5px; display: flex; justify-content: space-between; align-items: center;">
+                <div id="tension-state" class="val-big" style="color: var(--accent-yellow); font-size: 1.2rem;">UNCLEAR
+                </div>
+                <div id="tension-detail" class="lbl" style="color: #555;">analyzing...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLUMN 3: FIELD (The Environment) -->
+    <div class="column">
+
+        <!-- 1. RELATIVE STRENGTH -->
+        <div class="panel">
+            <div class="panel-header">RELATIVE STRENGTH</div>
+            <div class="kv-row"><span class="lbl">ETH / BTC</span> <span id="eth-str" class="val-norm">--</span></div>
+            <div class="kv-row"><span class="lbl">SOL / BTC</span> <span id="sol-str" class="val-norm">--</span></div>
+            <div class="kv-row"><span class="lbl">BNB / BTC</span> <span id="bnb-str" class="val-norm">--</span></div>
+
+            <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
+                <div class="kv-row"><span class="lbl">BTC-ETH COUPLING</span> <span id="cor-val"
+                        class="val-norm">--</span></div>
+            </div>
+
+            <div class="bar-container" style="margin-top: 10px;">
+                <div id="rotation-bar" class="bar-fill" style="width: 50%; background: #444;"></div>
+            </div>
+            <div class="lbl" style="text-align: center;">ALTS <-> BTC</div>
+        </div>
+
+        <!-- 2. ALTCOIN ATTENTION -->
+        <div class="panel" style="flex-grow: 1; display: flex; flex-direction: column;">
+            <div class="panel-header" style="display:flex; justify-content:space-between;">
+                ALTCOIN ATTENTION
+                <span id="alt-status" style="color: var(--accent-yellow);">INIT...</span>
+            </div>
+            <div id="alt-list" style="overflow-y: hidden; flex-grow: 1;">
+                <div class="lbl" style="text-align: center; padding: 20px; color: #444;">Scanning...</div>
+            </div>
+            <div class="alt-footer">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>TRACKING: <span id="alt-tracking-count">0</span></span>
+                    <span id="alt-last-promo" style="color: var(--accent-purple);"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BREADTH & LIQUIDITY -->
+        <div class="panel">
+            <div class="panel-header">BREADTH & LIQ</div>
+
+            <div class="lbl">OFFSET (WHALE DOM)</div>
+            <div class="bar-container" style="height: 6px;">
+                <div id="whale-bar" class="bar-fill" style="width: 0%; background: var(--accent-purple);"></div>
+            </div>
+            <div id="whale-dom-val" class="val-norm" style="text-align: right; font-size: 0.8rem;">0%</div>
+
+            <div style="margin-top: 10px; border-top: 1px dashed #222; padding-top: 5px;">
+                <div class="panel-header">LIQUIDATIONS (SESSION)</div>
+                <div class="bar-container" style="height: 10px; margin-bottom: 5px;">
+                    <div id="liq-bar" class="bar-fill" style="width: 50%; background: var(--accent-green);"></div>
+                </div>
+                <div style="display:flex; justify-content: space-between; font-size: 0.6rem;">
+                    <span id="liq-long-val" style="color:var(--accent-green)">L: 0</span>
+                    <span id="liq-total" style="color:var(--text-main)">Total: 0k</span>
+                    <span id="liq-short-val" style="color:var(--accent-red)">S: 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER (Global Status) -->
+<div
+    style="background: #111; border-top: 1px solid #222; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center;">
+    <div class="lbl">STATE: <span id="system-state">ONLINE</span></div>
+    <div class="lbl" style="color: #444;">ROUND 3: TRIPTYCH LAYOUT</div>
+</div>
